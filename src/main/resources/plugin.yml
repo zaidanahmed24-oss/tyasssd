@@ -1,0 +1,34 @@
+name: WardenRod
+version: '${version}'
+main: com.example.wardenrod.WardenRodPlugin
+api-version: '1.21'
+description: Single-use fishing rods plus the Sculk Tyrant boss.
+author: You
+
+commands:
+  rods:
+    description: Open the fishing rods GUI, or open/give from console.
+    usage: |
+      /rods                          - open the GUI (players)
+      /rods open <player>            - open the GUI for a player
+      /rods give <player> <type>     - give a rod directly
+      types: kit, cart, wind, warden, army, nazdragon
+    aliases: [wardenrod, wrod, fishingrods]
+    permission: rods.use
+
+  wardenboss:
+    description: Summon and configure the Sculk Tyrant boss.
+    usage: /wardenboss <spawn [player | x y z [world]] | settings | kill | status>
+    aliases: [tyrant, sculktyrant]
+    permission: rods.boss
+
+permissions:
+  rods.use:
+    description: Use /rods and open the GUI.
+    default: op
+  rods.others:
+    description: Open the GUI for / give rods to other players.
+    default: op
+  rods.boss:
+    description: Use /wardenboss (spawn, settings, kill).
+    default: op
